@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" role="img" aria-labelledby="title desc">
+  <title id="title">Maleek coding logo</title>
+  <desc id="desc">A burgundy M inside code brackets.</desc>
+  <rect x="10" y="8" width="140" height="64" rx="18" fill="#800000"/>
+  <path d="M42 29L31 40L42 51M118 29L129 40L118 51" fill="none" stroke="#fffaf7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 52V28L80 48L101 28V52" fill="none" stroke="#fffaf7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Maleek M coding logo</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#800000"/>
+  <path d="M17 20L11 32L17 44M47 20L53 32L47 44" fill="none" stroke="#fffaf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 43V21L32 38L41 21V43" fill="none" stroke="#fffaf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

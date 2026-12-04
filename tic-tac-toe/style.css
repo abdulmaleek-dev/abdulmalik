@@ -2,15 +2,15 @@
 
 :root {
   color-scheme: light;
-  --paper: #f7f4ed;
+  --paper: #f3f6fc;
   --surface: #ffffff;
-  --ink: #292521;
-  --muted: #756e65;
-  --line: #e6ded2;
-  --rust: #a74631;
-  --gold: #f1d18a;
-  --gold-ink: #9a641e;
-  --orange: #c56b55;
+  --ink: #22263a;
+  --muted: #667085;
+  --line: #dce4f2;
+  --rust: #173b8f;
+  --gold: #dbeafe;
+  --gold-ink: #1e40af;
+  --orange: #2563eb;
   font-family: "DM Sans", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -27,7 +27,7 @@ body {
   background:
     radial-gradient(
       circle at 88% 7%,
-      rgba(167, 70, 49, 0.1),
+      rgba(23, 59, 143, 0.1),
       transparent 22rem
     ),
     var(--paper);
@@ -90,12 +90,12 @@ a:focus-visible {
   padding: 24px 28px;
   border-radius: 8px;
   background: var(--rust);
-  box-shadow: 0 12px 28px rgba(87, 44, 32, 0.16);
+  box-shadow: 0 12px 28px rgba(23, 59, 143, 0.2);
   color: white;
 }
 
 .game-intro .eyebrow {
-  color: var(--gold);
+  color: #ffffff;
 }
 
 .eyebrow {
@@ -132,7 +132,7 @@ a:focus-visible {
 
 .round-label span {
   margin: 0 5px;
-  color: #766248;
+  color: var(--gold-ink);
   font-family: "DM Sans", sans-serif;
   font-size: 10px;
   text-transform: uppercase;
@@ -152,7 +152,7 @@ a:focus-visible {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 12px 28px rgba(59, 44, 38, 0.08);
+  box-shadow: 0 12px 28px rgba(34, 38, 58, 0.08);
 }
 
 .opponent-control {
@@ -196,7 +196,7 @@ a:focus-visible {
   padding: 12px;
   border-radius: 12px;
   background: var(--rust);
-  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.1);
 }
 
 .mobile-game-actions {
@@ -211,9 +211,9 @@ a:focus-visible {
   min-height: 0;
   aspect-ratio: 1;
   place-items: center;
-  border: 2px solid rgba(167, 70, 49, 0.15);
+  border: 2px solid rgba(23, 59, 143, 0.18);
   border-radius: 8px;
-  background: #fffdfa;
+  background: #ffffff;
   color: var(--ink);
   cursor: pointer;
   font-family: "Space Grotesk", sans-serif;
@@ -227,7 +227,7 @@ a:focus-visible {
 
 .cell:not(:disabled):hover {
   transform: translateY(-2px);
-  background: #fbf0e8;
+  background: #eff6ff;
 }
 
 .cell[data-mark="X"] {
@@ -239,7 +239,7 @@ a:focus-visible {
 }
 
 .cell.is-winner {
-  background: #fbebc6;
+  background: #dbeafe;
 }
 
 .cell:disabled {
@@ -254,7 +254,7 @@ a:focus-visible {
   border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 12px 28px rgba(59, 44, 38, 0.08);
+  box-shadow: 0 12px 28px rgba(34, 38, 58, 0.08);
 }
 
 .timer-block {
@@ -335,7 +335,7 @@ a:focus-visible {
 
 .new-round:hover {
   transform: translateY(-1px);
-  background: #f7dfa8;
+  background: #bfdbfe;
 }
 
 .reset-score {
@@ -346,7 +346,7 @@ a:focus-visible {
 }
 
 .reset-score:hover {
-  background: #f7f2e9;
+  background: #eff6ff;
 }
 
 .page-footer {

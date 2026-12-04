@@ -1,43 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title description">
   <title id="title">Tic-Tac-Toe mobile preview</title>
-  <desc id="description">Compact landscape preview highlighting the mobile Tic-Tac-Toe board with nearby New round and red Reset score buttons.</desc>
-  <rect width="1200" height="510" fill="#f7f4ed" />
-  <rect width="1200" height="58" fill="#ffffff" />
-  <path d="M0 57.5h1200" stroke="#e6ded2" />
-  <text x="58" y="39" fill="#292521" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">maleek</text>
-  <text x="1050" y="37" fill="#756e65" font-family="DM Sans, sans-serif" font-size="13" font-weight="600">Back to portfolio</text>
-  <rect x="42" y="70" width="1116" height="66" rx="8" fill="#a74631" />
-  <rect x="42" y="70" width="5" height="66" rx="2" fill="#f1d18a" />
-  <text x="66" y="110" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="29" font-weight="700">Tic-Tac-Toe</text>
-  <text x="1132" y="108" text-anchor="end" fill="#f1d18a" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">X  VS  O</text>
-  <rect x="42" y="148" width="1116" height="344" rx="10" fill="#ffffff" stroke="#e6ded2" />
-  <text x="600" y="174" text-anchor="middle" fill="#756e65" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Your turn (X). Choose a square.</text>
-  <text x="100" y="246" fill="#a74631" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">ROUND TIME</text>
-  <text x="100" y="285" fill="#292521" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="600">00:18</text>
-  <text x="845" y="220" fill="#a74631" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">SCORE</text>
-  <text x="845" y="250" fill="#756e65" font-family="DM Sans, sans-serif" font-size="14">You (X)</text>
-  <text x="1080" y="250" text-anchor="end" fill="#a74631" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">2</text>
-  <text x="845" y="280" fill="#756e65" font-family="DM Sans, sans-serif" font-size="14">AI (O)</text>
-  <text x="1080" y="280" text-anchor="end" fill="#9a641e" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">1</text>
-  <rect x="475" y="183" width="250" height="250" rx="11" fill="#a74631" />
-  <g fill="#fffdfa">
-    <rect x="486" y="194" width="73" height="73" rx="7" />
-    <rect x="563" y="194" width="73" height="73" rx="7" />
-    <rect x="640" y="194" width="73" height="73" rx="7" />
-    <rect x="486" y="271" width="73" height="73" rx="7" />
-    <rect x="563" y="271" width="73" height="73" rx="7" />
-    <rect x="640" y="271" width="73" height="73" rx="7" />
-    <rect x="486" y="348" width="73" height="73" rx="7" />
-    <rect x="563" y="348" width="73" height="73" rx="7" />
-    <rect x="640" y="348" width="73" height="73" rx="7" />
+  <desc id="description">A mobile-sized Tic-Tac-Toe game page with a game board, player mode, and score.</desc>
+  <rect width="1200" height="480" fill="#e9eef8"/>
+  <circle cx="265" cy="250" r="210" fill="#dbeafe" fill-opacity=".8"/>
+  <circle cx="930" cy="230" r="260" fill="#cad7f1" fill-opacity=".7"/>
+  <rect x="456" y="12" width="288" height="456" rx="38" fill="#22263a"/>
+  <rect x="466" y="22" width="268" height="436" rx="30" fill="#f8faff"/>
+  <rect x="558" y="31" width="84" height="7" rx="3.5" fill="#dce2f0"/>
+  <text x="488" y="78" fill="#22263a" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">maleek</text>
+  <path d="M488 92h224" stroke="#e3e8f4"/>
+  <rect x="488" y="108" width="224" height="84" rx="14" fill="#173b8f"/>
+  <text x="504" y="132" fill="#dbeafe" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">PLAY YOUR WAY</text>
+  <text x="504" y="162" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Tic-Tac-Toe</text>
+  <text x="504" y="180" fill="#ffffff" fill-opacity=".85" font-family="DM Sans, sans-serif" font-size="10">Play AI or challenge a friend.</text>
+  <text x="488" y="218" fill="#667085" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">YOUR TURN — X</text>
+  <rect x="516" y="232" width="168" height="168" rx="14" fill="#173b8f"/>
+  <g fill="#ffffff">
+    <rect x="526" y="242" width="46" height="46" rx="7"/>
+    <rect x="577" y="242" width="46" height="46" rx="7"/>
+    <rect x="628" y="242" width="46" height="46" rx="7"/>
+    <rect x="526" y="293" width="46" height="46" rx="7"/>
+    <rect x="577" y="293" width="46" height="46" rx="7"/>
+    <rect x="628" y="293" width="46" height="46" rx="7"/>
+    <rect x="526" y="344" width="46" height="46" rx="7"/>
+    <rect x="577" y="344" width="46" height="46" rx="7"/>
+    <rect x="628" y="344" width="46" height="46" rx="7"/>
   </g>
-  <text x="522" y="251" text-anchor="middle" fill="#a74631" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700">X</text>
-  <text x="599" y="328" text-anchor="middle" fill="#9a641e" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700">O</text>
-  <text x="676" y="405" text-anchor="middle" fill="#a74631" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700">X</text>
-  <rect x="475" y="440" width="120" height="40" rx="7" fill="#f1d18a" />
-  <text x="490" y="467" fill="#292521" font-family="DM Sans, sans-serif" font-size="21" font-weight="700">&#x21bb;</text>
-  <text x="515" y="465" fill="#292521" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">New round</text>
-  <rect x="605" y="440" width="120" height="40" rx="7" fill="#a74631" />
-  <text x="620" y="467" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="21" font-weight="700">&#x21ba;</text>
-  <text x="645" y="465" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Reset score</text>
+  <text x="549" y="278" text-anchor="middle" fill="#173b8f" font-family="Space Grotesk, sans-serif" font-size="29" font-weight="700">X</text>
+  <text x="600" y="329" text-anchor="middle" fill="#1e40af" font-family="Space Grotesk, sans-serif" font-size="29" font-weight="700">O</text>
+  <text x="651" y="380" text-anchor="middle" fill="#173b8f" font-family="Space Grotesk, sans-serif" font-size="29" font-weight="700">X</text>
+  <rect x="488" y="410" width="224" height="34" rx="9" fill="#ffffff" stroke="#e3e8f4"/>
+  <text x="505" y="432" fill="#667085" font-family="DM Sans, sans-serif" font-size="10">YOU  <tspan fill="#173b8f" font-weight="700">2</tspan></text>
+  <text x="695" y="432" text-anchor="end" fill="#667085" font-family="DM Sans, sans-serif" font-size="10">AI  <tspan fill="#1e40af" font-weight="700">1</tspan></text>
 </svg>
