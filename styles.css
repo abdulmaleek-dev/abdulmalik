@@ -800,7 +800,9 @@ body select {
   .contact-form-status,
   .contact-status-icon,
   .form-button.is-success,
-  .contact-confetti {
+  .contact-confetti,
+  .contact-links a,
+  .social-icon {
     animation: none;
   }
 
@@ -1592,18 +1594,8 @@ body select {
   animation: success-check 0.55s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.contact-form-help {
-  width: 100%;
-  margin: 12px auto 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: center;
-}
-
 .content > .contact-form-note,
-.content > .contact-form-status,
-.content > .contact-form-help {
+.content > .contact-form-status {
   max-width: none;
 }
 
@@ -1782,30 +1774,45 @@ body select {
 .contact-links {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .contact-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
+  gap: 8px;
   height: 48px;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: transparent;
+  padding: 0 14px;
+  border: 1px solid #e1e3e6;
+  border-radius: 24px;
+  background: #ffffff;
   color: var(--ink);
   text-decoration: none;
+  box-shadow: 0 8px 20px rgba(32, 33, 36, 0.06);
   transition:
     border-color 0.2s ease,
     background 0.2s ease,
-    transform 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .contact-links a:hover {
-  border-color: #c77b7b;
-  background: var(--surface-hover);
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(32, 33, 36, 0.12);
+}
+
+.contact-links .github-link {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.contact-links a:active {
+  transform: translateY(-1px) scale(0.97);
+  box-shadow: 0 5px 12px rgba(32, 33, 36, 0.1);
 }
 
 .contact-links a:focus-visible {
@@ -1816,13 +1823,32 @@ body select {
 .social-icon {
   color: var(--brown);
   font-size: 22px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.contact-links .github-link {
-  color: var(--ink);
+.contact-links a:hover .social-icon {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.social-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contact-links .github-link:hover,
+.contact-links .github-link:focus-visible {
+  border-color: #000000;
+  background: rgba(0, 0, 0, 0.06);
+  color: #000000;
 }
 
 .contact-links .github-link .social-icon {
+  color: #000000;
+}
+
+.contact-links .github-link:hover .social-icon,
+.contact-links .github-link:focus-visible .social-icon {
   color: #000000;
 }
 
@@ -1830,8 +1856,20 @@ body select {
   color: #25d366;
 }
 
+.contact-links .whatsapp-link:hover {
+  border-color: #25d366;
+  background: #effaf3;
+  color: #17643a;
+}
+
 .contact-links .instagram-link .social-icon {
   color: #d62976;
+}
+
+.contact-links .instagram-link:hover {
+  border-color: #d62976;
+  background: #fff3f8;
+  color: #a91f5b;
 }
 
 .location {
@@ -1954,7 +1992,29 @@ footer,
 
 @media (max-width: 650px) {
   .contact-links {
-    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 8px;
+  }
+
+  .contact-links a {
+    flex: 0 1 auto;
+  }
+
+  .social-label {
+    font-size: 12px;
+  }
+}
+
+@media (hover: none) {
+  .contact-links .github-link {
+    width: auto;
+    flex: 1 1 96px;
+    padding: 0 14px;
+  }
+
+  .contact-links .github-link .social-label {
+    max-width: 100px;
+    opacity: 1;
   }
 }
 
@@ -2295,6 +2355,7 @@ footer,
 
   .personal-image-slot img {
     width: min(100%, 270px);
+    aspect-ratio: 4 / 4.2;
     border-width: 5px;
     box-shadow: 0 18px 38px rgba(128, 0, 0, 0.14);
   }

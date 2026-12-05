@@ -65,7 +65,7 @@ if (contactForm) {
     }
   });
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = contactForm.elements.name.value.trim();
@@ -90,49 +90,45 @@ if (contactForm) {
       return;
     }
 
-    const emailAddress = "suleimanabdulmalik784@gmail.com";
-    const subject = encodeURIComponent(
-      topic ? `Portfolio enquiry: ${topic}` : "Portfolio enquiry",
-    );
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nTopic: ${topic}\n\nMessage:\n${message}`,
-    );
-    const mailtoLink = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-
-    const retryLink = document.createElement("a");
-    retryLink.href = mailtoLink;
-    retryLink.target = "_blank";
-    retryLink.rel = "noopener noreferrer";
-    retryLink.textContent = "Open your email app";
-
-    const statusIcon = document.createElement("span");
-    statusIcon.className = "contact-status-icon";
-    statusIcon.setAttribute("aria-hidden", "true");
-    statusIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
-
-    const statusCopy = document.createElement("span");
-    statusCopy.append(
-      "Message prepared! Review it and press Send in your email app. If it didn't open, ",
-      retryLink,
-      ".",
-    );
-
-    formStatus.className = "contact-form-status is-success";
-    formStatus.replaceChildren(statusIcon, statusCopy);
-
+    formStatus.replaceChildren();
+    formStatus.className = "contact-form-status";
     if (submitButton) {
-      window.clearTimeout(successResetTimer);
-      submitButton.classList.add("is-success");
-      submitButton.innerHTML =
-        '<span aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Message prepared</span>';
-      successResetTimer = window.setTimeout(() => {
-        submitButton.classList.remove("is-success");
-        submitButton.textContent = "Send message";
-      }, 2600);
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
     }
 
-    celebrate();
-    retryLink.click();
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, topic, message }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Unable to send your message.");
+      }
+
+      contactForm.reset();
+      if (submitButton) {
+        window.clearTimeout(successResetTimer);
+        submitButton.disabled = false;
+        submitButton.classList.add("is-success");
+        submitButton.innerHTML =
+          '<span aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Message sent</span>';
+        successResetTimer = window.setTimeout(() => {
+          submitButton.classList.remove("is-success");
+          submitButton.textContent = "Send message";
+        }, 2600);
+      }
+      celebrate();
+    } catch (error) {
+      showError(error.message || "Unable to send your message.");
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send message";
+      }
+    }
   });
 }
 
