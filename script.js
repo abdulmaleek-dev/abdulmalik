@@ -103,7 +103,15 @@ if (contactForm) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, topic, message }),
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "The contact service is unavailable. Please try again later.",
+        );
+      }
 
       if (!response.ok || !result.ok) {
         throw new Error(result.error || "Unable to send your message.");
@@ -123,7 +131,11 @@ if (contactForm) {
       }
       celebrate();
     } catch (error) {
-      showError(error.message || "Unable to send your message.");
+      const errorMessage =
+        error instanceof TypeError
+          ? "The contact service could not be reached. Please try again later."
+          : error.message || "Unable to send your message.";
+      showError(errorMessage);
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.textContent = "Send message";
