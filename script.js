@@ -9,9 +9,54 @@ if (footerYear) {
 if (contactForm) {
   const messageField = contactForm.querySelector('[name="message"]');
   const formStatus = document.querySelector("#contact-form-status");
+  const submitButton = contactForm.querySelector(".form-button");
+  let successResetTimer;
 
   const clearStatus = () => {
     formStatus.replaceChildren();
+    formStatus.className = "contact-form-status";
+    contactForm.classList.remove("is-error", "is-success");
+    window.clearTimeout(successResetTimer);
+    submitButton?.classList.remove("is-success");
+    if (submitButton) submitButton.textContent = "Send message";
+  };
+
+  contactForm.addEventListener(
+    "invalid",
+    (event) => {
+      showError("Please complete every field before continuing.", event.target);
+    },
+    true,
+  );
+
+  const showError = (message, field) => {
+    formStatus.className = "contact-form-status is-error";
+    formStatus.textContent = message;
+    contactForm.classList.remove("is-error");
+    void contactForm.offsetWidth;
+    contactForm.classList.add("is-error");
+    field?.focus();
+  };
+
+  const celebrate = () => {
+    contactForm.classList.remove("is-success");
+    void contactForm.offsetWidth;
+    contactForm.classList.add("is-success");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#800000", "#d4a72c", "#25d366", "#ffffff"];
+    for (let index = 0; index < 18; index += 1) {
+      const piece = document.createElement("span");
+      piece.className = "contact-confetti";
+      piece.style.setProperty("--confetti-x", `${(Math.random() - 0.5) * 180}px`);
+      piece.style.setProperty("--confetti-y", `${55 + Math.random() * 85}px`);
+      piece.style.setProperty("--confetti-delay", `${Math.random() * 0.12}s`);
+      piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+      piece.style.setProperty("--confetti-rotate", `${Math.round(Math.random() * 360)}deg`);
+      contactForm.append(piece);
+      piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    }
   };
 
   contactForm.addEventListener("input", (event) => {
@@ -35,15 +80,13 @@ if (contactForm) {
     ].find(([, value]) => !value)?.[0];
 
     if (emptyField) {
-      formStatus.textContent = "Please complete every field before continuing.";
-      emptyField.focus();
+      showError("Please complete every field before continuing.", emptyField);
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
-      formStatus.textContent = "Please enter a valid email address.";
-      contactForm.elements.email.focus();
+      showError("Please enter a valid email address.", contactForm.elements.email);
       return;
     }
 
@@ -61,11 +104,34 @@ if (contactForm) {
     retryLink.target = "_blank";
     retryLink.rel = "noopener noreferrer";
     retryLink.textContent = "Open your email app";
-    formStatus.replaceChildren(
-      "Your message is prepared, but hasn't been sent. Review it and press Send in your email app. If it didn't open, ",
+
+    const statusIcon = document.createElement("span");
+    statusIcon.className = "contact-status-icon";
+    statusIcon.setAttribute("aria-hidden", "true");
+    statusIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+    const statusCopy = document.createElement("span");
+    statusCopy.append(
+      "Message prepared! Review it and press Send in your email app. If it didn't open, ",
       retryLink,
       ".",
     );
+
+    formStatus.className = "contact-form-status is-success";
+    formStatus.replaceChildren(statusIcon, statusCopy);
+
+    if (submitButton) {
+      window.clearTimeout(successResetTimer);
+      submitButton.classList.add("is-success");
+      submitButton.innerHTML =
+        '<span aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Message prepared</span>';
+      successResetTimer = window.setTimeout(() => {
+        submitButton.classList.remove("is-success");
+        submitButton.textContent = "Send message";
+      }, 2600);
+    }
+
+    celebrate();
     retryLink.click();
   });
 }
