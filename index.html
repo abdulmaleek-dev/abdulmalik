@@ -6,7 +6,7 @@
     <title>Abdulmalik Suleiman | Portfolio</title>
     <meta
       name="description"
-      content="Maleek's portfolio: a Level 200 Northwest University student building modern web projects and developing practical technology skills."
+      content="Abdulmalik Suleiman is a frontend developer in Kano, Nigeria, building responsive websites and practical technology solutions."
     />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="maleek-favicon.svg" type="image/svg+xml" />
@@ -69,6 +69,15 @@
             ><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a
           >
         </div>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
       </nav>
     </header>
 
@@ -76,18 +85,24 @@
       <!-- Hero section -->
       <section class="hero page-section" id="home" aria-labelledby="home-title">
         <div class="hero-intro">
-          <p class="hero-kicker">Aspiring web developer</p>
+          <p class="hero-kicker">Frontend developer in Kano, Nigeria</p>
           <h1 class="hero-lead" id="home-title">
-            <span>I build practical</span>
+            <span>I build fast, practical web</span>
             <span
-              >software
+              >apps with
               <span class="hero-lead-technology"
-                >with <span class="tech-highlight">JavaScript</span></span
+                ><span class="tech-highlight">JavaScript</span></span
               ></span
             >
           </h1>
           <p class="hero-support">
-            I focus on clean design and responsive layouts that are easy to use.
+            <span class="hero-support-wide"
+              >From a focused study timer to an interactive game, I build
+              responsive web projects that are useful and easy to use.</span
+            >
+            <span class="hero-support-mobile"
+              >Useful apps for study and play.</span
+            >
           </p>
           <div class="hero-actions">
             <a class="hero-button primary" href="#projects">See my work</a>
@@ -98,10 +113,25 @@
         <div class="personal-image-slot hero-personal-image">
           <img
             src="compcartoon.jpg"
-            alt="Illustrated portrait of Abdulmalik"
+            alt="Illustrated portrait of Abdulmalik wearing traditional attire"
             fetchpriority="high"
           />
           <span class="hero-image-note" aria-hidden="true">&lt;/&gt;</span>
+        </div>
+      </section>
+
+      <section class="portfolio-stats" aria-label="Portfolio highlights">
+        <div class="portfolio-stat">
+          <strong>2</strong>
+          <span>Projects</span>
+        </div>
+        <div class="portfolio-stat">
+          <strong>4</strong>
+          <span>Core tools</span>
+        </div>
+        <div class="portfolio-stat">
+          <strong>Open</strong>
+          <span>to work</span>
         </div>
       </section>
 
@@ -142,8 +172,8 @@
           The person behind the pixels
         </h2>
         <p class="about-intro">
-          I am Abdulmalik Suleiman, an aspiring developer building my skills
-          through hands-on projects.
+          I am Abdulmalik Suleiman, a frontend developer in Kano, Nigeria,
+          building practical solutions through hands-on projects.
         </p>
 
         <div class="about-highlights" aria-label="Personal highlights">
@@ -216,96 +246,98 @@
             class="card project-card-preview project-card-preview--study"
           >
             <a
-              class="project-preview"
+              class="project-card-link"
               href="study-sprint/index.html"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open the Study Sprint landing page"
+              aria-label="Open the Study Sprint project"
             >
-              <picture>
-                <source
-                  media="(max-width: 760px)"
-                  srcset="study-sprint/preview-mobile.svg"
-                />
-                <img
-                  src="study-sprint/preview.svg"
-                  alt="Study Sprint preview showing the maleek navbar brand, study routine headline, and focus timer"
-                  loading="lazy"
-                />
-              </picture>
-            </a>
-            <div class="project-card-content">
-              <p class="project-card-label">FOCUS TOOL</p>
-              <h3>Study Sprint</h3>
-              <p>
-                Set a 25-minute focus session, pause when you need to, and build
-                a steady study rhythm with a calm, easy-to-use timer.
-              </p>
-              <div class="project-features" aria-label="Study Sprint features">
-                <span
-                  ><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
-                  25-minute timer</span
-                >
-                <span
-                  ><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause
-                  and resume</span
-                >
+              <div class="project-preview" aria-hidden="true">
+                <picture>
+                  <source
+                    media="(max-width: 760px)"
+                    srcset="study-sprint/preview-mobile.svg"
+                  />
+                  <img
+                    src="study-sprint/preview.svg"
+                    alt=""
+                    loading="lazy"
+                  />
+                </picture>
               </div>
-              <a
-                class="project-link"
-                href="study-sprint/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Open</a
-              >
-            </div>
+              <div class="project-card-content">
+                <p class="project-card-label">FOCUS TOOL</p>
+                <h3>Study Sprint</h3>
+                <p>
+                  Set a 25-minute focus session, pause when you need to, and
+                  build a steady study rhythm with a calm, easy-to-use timer.
+                </p>
+                <div
+                  class="project-features"
+                  aria-label="Study Sprint features"
+                >
+                  <span
+                    ><i
+                      class="fa-solid fa-hourglass-half"
+                      aria-hidden="true"
+                    ></i>
+                    25-minute timer</span
+                  >
+                  <span
+                    ><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause
+                    and resume</span
+                  >
+                </div>
+                <span class="project-link" aria-hidden="true">Open</span>
+              </div>
+            </a>
           </article>
           <article class="card project-card-preview project-card-preview--game">
             <a
-              class="project-preview"
+              class="project-card-link"
               href="tic-tac-toe/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open the Tic-Tac-Toe game"
             >
-              <picture>
-                <source
-                  media="(max-width: 760px)"
-                  srcset="tic-tac-toe/preview-mobile.svg"
-                />
-                <img
-                  src="tic-tac-toe/preview.svg"
-                  alt="Tic-Tac-Toe preview showing the maleek navbar, a medium AI or two-player mode, and the score panel"
-                  loading="lazy"
-                />
-              </picture>
-            </a>
-            <div class="project-card-content">
-              <p class="project-card-label">PLAY &amp; THINK</p>
-              <h3>Tic-Tac-Toe</h3>
-              <p>
-                Challenge the medium AI or take turns with a friend. The game
-                tracks each move, spots wins and draws, and keeps the score
-                across rounds.
-              </p>
-              <div class="project-features" aria-label="Tic-Tac-Toe features">
-                <span
-                  ><i class="fa-solid fa-user-group" aria-hidden="true"></i> AI
-                  or human</span
+              <div class="project-preview" aria-hidden="true">
+                <picture>
+                  <source
+                    media="(max-width: 760px)"
+                    srcset="tic-tac-toe/preview-mobile.svg"
+                  />
+                  <img src="tic-tac-toe/preview.svg" alt="" loading="lazy" />
+                </picture>
+              </div>
+              <div class="project-card-content">
+                <p class="project-card-label">PLAY &amp; THINK</p>
+                <h3>Tic-Tac-Toe</h3>
+                <p>
+                  Challenge the medium AI or take turns with a friend. The game
+                  tracks each move, spots wins and draws, and keeps the score
+                  across rounds.
+                </p>
+                <div
+                  class="project-features"
+                  aria-label="Tic-Tac-Toe features"
                 >
-                <span
-                  ><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
-                  Live score</span
+                  <span
+                    ><i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                    AI or human</span
+                  >
+                  <span
+                    ><i
+                      class="fa-solid fa-chart-simple"
+                      aria-hidden="true"
+                    ></i>
+                    Live score</span
+                  >
+                </div>
+                <span class="project-link project-link--game" aria-hidden="true"
+                  >Play</span
                 >
               </div>
-              <a
-                class="project-link project-link--game"
-                href="tic-tac-toe/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Play</a
-              >
-            </div>
+            </a>
           </article>
         </div>
       </section>

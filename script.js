@@ -1,3 +1,46 @@
+const themeToggle = document.querySelector(".theme-toggle");
+const themeIcon = themeToggle?.querySelector("i");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const themeStorageKey = "maleek-theme";
+let savedTheme;
+
+try {
+  savedTheme = window.localStorage.getItem(themeStorageKey);
+} catch (error) {
+  console.warn("The saved color theme could not be read.", error);
+}
+
+const applyTheme = (theme) => {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle?.setAttribute("aria-pressed", String(isDark));
+  themeToggle?.setAttribute(
+    "aria-label",
+    `Switch to ${isDark ? "light" : "dark"} mode`,
+  );
+  themeToggle?.setAttribute(
+    "title",
+    `Switch to ${isDark ? "light" : "dark"} mode`,
+  );
+  themeIcon?.classList.toggle("fa-moon", !isDark);
+  themeIcon?.classList.toggle("fa-sun", isDark);
+  themeColorMeta?.setAttribute("content", isDark ? "#171719" : "#ffffff");
+};
+
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle?.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+
+  try {
+    window.localStorage.setItem(themeStorageKey, nextTheme);
+  } catch (error) {
+    console.warn("The color theme preference could not be saved.", error);
+  }
+});
+
 const contactForm = document.querySelector("#contact-message-form");
 
 const footerYear = document.querySelector("#footer-year");
