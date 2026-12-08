@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#17202a"/>
-  <text x="32" y="48" fill="#62f6a7" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="700" text-anchor="middle">m</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#800000" stroke="#800000" stroke-width="4" stroke-linejoin="round"/><path d="M50 50V23M50 50L74 64M50 50L26 64" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="11" fill="#fff"/><circle cx="50" cy="22" r="8" fill="#fff"/><circle cx="74" cy="64" r="8" fill="#fff"/><circle cx="26" cy="64" r="8" fill="#fff"/></svg>

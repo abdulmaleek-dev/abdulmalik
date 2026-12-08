@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
 
 :root {
   color-scheme: light;
@@ -11,7 +11,7 @@
   --gold: #dbeafe;
   --gold-ink: #1e40af;
   --orange: #2563eb;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
@@ -56,7 +56,7 @@ a:focus-visible {
 
 .brand {
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 0;
@@ -108,7 +108,7 @@ a:focus-visible {
 
 .game-intro h1 {
   margin: 8px 0 6px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 40px;
   line-height: 1.1;
 }
@@ -124,7 +124,7 @@ a:focus-visible {
   border-radius: 8px;
   background: var(--gold);
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
@@ -133,7 +133,7 @@ a:focus-visible {
 .round-label span {
   margin: 0 5px;
   color: var(--gold-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 10px;
   text-transform: uppercase;
 }
@@ -216,7 +216,7 @@ a:focus-visible {
   background: #ffffff;
   color: var(--ink);
   cursor: pointer;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 64px;
   font-weight: 700;
   line-height: 1;
@@ -269,7 +269,7 @@ a:focus-visible {
 #round-time {
   display: block;
   margin-top: 7px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 36px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -296,7 +296,7 @@ a:focus-visible {
 
 .score-row strong {
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: 18px;
 }
 
