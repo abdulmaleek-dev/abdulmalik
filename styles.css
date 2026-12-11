@@ -2253,6 +2253,16 @@ footer,
     cursor: pointer;
   }
 
+  .nav-brand {
+    gap: 8px;
+    font-size: 22px;
+  }
+
+  .brand-symbol {
+    width: 30px;
+    height: 30px;
+  }
+
   .theme-toggle {
     flex: 0 0 40px;
     width: 40px;
@@ -2382,7 +2392,8 @@ footer,
     display: flex;
     justify-self: center;
     overflow: visible;
-    max-width: 260px;
+    width: min(100%, 190px);
+    max-width: 190px;
     margin-top: 0;
     margin-bottom: 10px;
   }
@@ -2478,46 +2489,45 @@ footer,
     width: 100%;
     left: 0;
     margin-left: 0;
-    padding: 18px 16px 28px;
-    border: 0;
-    background: transparent;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.82);
   }
 
   .skill-track {
-    display: block;
-    width: 100%;
-    animation: none;
-    transform: none;
+    display: flex;
+    width: max-content;
+    animation: toolkit-marquee 24s linear infinite;
   }
 
   .skill-group {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    width: min(100%, 720px);
-    margin: 0 auto;
-    gap: 10px;
-    padding: 0;
+    display: flex;
+    flex: 0 0 100vw;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 0 8px;
   }
 
   .skill-group[aria-hidden="true"] {
-    display: none;
+    display: flex;
   }
 
   .skill-list span {
     display: inline-flex;
-    flex: initial;
-    flex-direction: column;
+    flex: 1 1 0;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 14px 8px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    background: var(--surface);
+    gap: 5px;
+    min-height: 0;
+    padding: 8px 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: var(--ink);
-    box-shadow: 0 8px 18px rgba(32, 33, 36, 0.06);
-    font-size: 14px;
+    box-shadow: none;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -2596,8 +2606,8 @@ footer,
   }
 
   .hero .hero-personal-image {
-    width: min(100%, 260px);
-    max-width: 260px;
+    width: min(100%, 190px);
+    max-width: 190px;
     margin-inline: auto;
   }
 
@@ -2845,8 +2855,20 @@ footer,
     grid-column: 1 / -1;
   }
 
+  .footer-brand {
+    gap: 8px;
+    font-size: 24px;
+  }
+
   .footer-bottom {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .skill-track {
+    animation: none;
+    transform: none;
   }
 }
 
