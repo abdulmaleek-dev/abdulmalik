@@ -51,9 +51,18 @@ if (footerYear) {
 // Prepare a message in the visitor's email app; the visitor sends it there.
 if (contactForm) {
   const messageField = contactForm.querySelector('[name="message"]');
+  const messageCharacterCount = contactForm.querySelector(
+    ".message-character-count",
+  );
   const formStatus = document.querySelector("#contact-form-status");
   const submitButton = contactForm.querySelector(".form-button");
   let successResetTimer;
+
+  const updateMessageCharacterCount = () => {
+    messageCharacterCount.textContent = `${messageField.value.length}/${messageField.maxLength}`;
+  };
+
+  updateMessageCharacterCount();
 
   const clearStatus = () => {
     formStatus.replaceChildren();
@@ -103,6 +112,7 @@ if (contactForm) {
   };
 
   contactForm.addEventListener("input", (event) => {
+    if (event.target === messageField) updateMessageCharacterCount();
     if (event.target.matches("input, textarea")) {
       clearStatus();
     }
@@ -291,12 +301,9 @@ if ("IntersectionObserver" in window) {
     const parent = target.parentElement;
     const revealIndex = revealIndexes.get(parent) ?? 0;
     revealIndexes.set(parent, revealIndex + 1);
-    const desktopDelay = window.matchMedia("(min-width: 761px)").matches;
     target.style.setProperty(
       "--reveal-delay",
-      desktopDelay
-        ? `${Math.min(revealIndex * 30, 120)}ms`
-        : `${Math.min(revealIndex * 90, 360)}ms`,
+      `${Math.min(revealIndex * 30, 120)}ms`,
     );
     target.classList.add("js-reveal");
     revealObserver.observe(target);
