@@ -48,6 +48,43 @@ if (footerYear) {
   footerYear.textContent = String(new Date().getFullYear());
 }
 
+const statCounters = Array.from(
+  document.querySelectorAll(".portfolio-stat strong"),
+)
+  .map((element) => {
+    const match = element.textContent.trim().match(/^(\d+)(.*)$/);
+    return match
+      ? { element, target: Number(match[1]), suffix: match[2] }
+      : null;
+  })
+  .filter(Boolean);
+
+if (
+  statCounters.length > 0 &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const duration = 5000;
+  const startTime = performance.now();
+
+  const updateStatCounters = (currentTime) => {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+
+    statCounters.forEach(({ element, target, suffix }, index) => {
+      const rollingNumber =
+        Math.floor((currentTime - startTime) / 10) + index * 17;
+      const displayedNumber =
+        progress === 1 ? target : rollingNumber % 100;
+      element.textContent = `${displayedNumber}${suffix}`;
+    });
+
+    if (progress < 1) {
+      window.requestAnimationFrame(updateStatCounters);
+    }
+  };
+
+  window.requestAnimationFrame(updateStatCounters);
+}
+
 // Prepare a message in the visitor's email app; the visitor sends it there.
 if (contactForm) {
   const messageField = contactForm.querySelector('[name="message"]');
