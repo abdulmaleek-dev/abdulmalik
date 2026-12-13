@@ -63,26 +63,48 @@ if (
   statCounters.length > 0 &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ) {
-  const duration = 5000;
-  const startTime = performance.now();
+  const duration = 3000;
+  const statsBand = document.querySelector(".portfolio-stats-band");
+  let hasStarted = false;
 
-  const updateStatCounters = (currentTime) => {
-    const progress = Math.min((currentTime - startTime) / duration, 1);
+  const startStatCounters = () => {
+    if (hasStarted) return;
+    hasStarted = true;
+    const startTime = performance.now();
 
-    statCounters.forEach(({ element, target, suffix }, index) => {
-      const rollingNumber =
-        Math.floor((currentTime - startTime) / 10) + index * 17;
-      const displayedNumber =
-        progress === 1 ? target : rollingNumber % 100;
-      element.textContent = `${displayedNumber}${suffix}`;
-    });
+    const updateStatCounters = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
 
-    if (progress < 1) {
-      window.requestAnimationFrame(updateStatCounters);
-    }
+      statCounters.forEach(({ element, target, suffix }, index) => {
+        const rollingNumber =
+          Math.floor((currentTime - startTime) / 120) + index;
+        const displayedNumber =
+          progress === 1 ? target : (rollingNumber % 9) + 1;
+        element.textContent = `${displayedNumber}${suffix}`;
+      });
+
+      if (progress < 1) {
+        window.requestAnimationFrame(updateStatCounters);
+      }
+    };
+
+    window.requestAnimationFrame(updateStatCounters);
   };
 
-  window.requestAnimationFrame(updateStatCounters);
+  if ("IntersectionObserver" in window && statsBand) {
+    const statsObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startStatCounters();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    statsObserver.observe(statsBand);
+  } else {
+    startStatCounters();
+  }
 }
 
 // Prepare a message in the visitor's email app; the visitor sends it there.
