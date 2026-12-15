@@ -2452,7 +2452,22 @@ footer,
   }
 
   .hero-support {
+    display: block;
+    max-width: 360px;
+    margin: 0 auto 18px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .hero-support-wide {
     display: none;
+  }
+
+  .hero-support-mobile {
+    display: block;
   }
 
   .hero-actions {
@@ -3066,7 +3081,7 @@ footer,
 }
 
 :root[data-theme="dark"] header {
-  border-color: #303036;
+  border-bottom: 0;
   background: #121212 !important;
 }
 
@@ -3075,7 +3090,7 @@ footer,
 }
 
 :root[data-theme="dark"] .theme-toggle {
-  border-color: #414147;
+  border-color: transparent;
   background: #121212;
   color: #f5f5f6;
 }
@@ -3095,7 +3110,7 @@ footer,
 }
 
 :root[data-theme="dark"] .hero-button.secondary {
-  border-color: rgba(245, 245, 246, 0.62);
+  border-color: transparent;
   background: rgba(255, 255, 255, 0.08);
   color: #f5f5f6;
   box-shadow:
@@ -3104,7 +3119,7 @@ footer,
 }
 
 :root[data-theme="dark"] .hero-button.secondary:hover {
-  border-color: rgba(245, 245, 246, 0.82);
+  border-color: transparent;
   background: rgba(255, 255, 255, 0.15);
   color: #ffffff;
   box-shadow:
@@ -3159,7 +3174,7 @@ footer,
 }
 
 :root[data-theme="dark"] .nav-links a[href="#contact"] {
-  border-color: #f5f5f6;
+  border-color: transparent;
   background: transparent;
   color: #f5f5f6;
 }
